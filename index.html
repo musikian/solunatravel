@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soluna Travel — Путешествия без стресса</title>
+<meta name="description" content="Подберём идеальный тур за 15 минут. Премиальные путешествия по всему миру.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-pale: #F5EDD5;
+    --dark: #0D0D0F;
+    --dark-2: #161618;
+    --dark-3: #1E1E22;
+    --dark-4: #2A2A30;
+    --mid: #5A5A6A;
+    --light: #E8E6E0;
+    --white: #FAFAF8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ========= SCROLLBAR ========= */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark-2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ========= TYPOGRAPHY ========= */
+  .serif { font-family: var(--serif); }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.15; }
+
+  h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+  h3 { font-size: 1.4rem; }
+
+  p { line-height: 1.75; color: var(--light); font-weight: 300; }
+
+  /* ========= UTILITIES ========= */
+  .gold { color: var(--gold); }
+  .italic { font-style: italic; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 6rem 0; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: var(--sans);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ========= BUTTONS ========= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.2rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.7rem 1.6rem;
+  }
+  .btn-ghost:hover { background: var(--gold); color: var(--dark); }
+
+  /* ========= NAVBAR ========= */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 0;
+    transition: all 0.4s;
+  }
+
+  .nav.scrolled {
+    background: rgba(13, 13, 15, 0.96);
+    backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta { display: flex; align-items: center; gap: 1rem; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* ========= MOBILE MENU ========= */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--dark);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu-close {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    background: none; border: none;
+    color: var(--white); font-size: 2rem;
+    cursor: pointer;
+  }
+
+  /* ========= HERO ========= */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* Animated gradient landscape */
+  .hero-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 80% at 80% 20%, rgba(30,80,120,0.3) 0%, transparent 50%),
+      linear-gradient(160deg, #0A1628 0%, #0D0D0F 40%, #0A1020 100%);
+  }
+
+  /* Hero particles */
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-particle 8s infinite;
+  }
+
+  @keyframes float-particle {
+    0% { opacity: 0; transform: translateY(0) scale(0); }
+    20% { opacity: 0.6; transform: translateY(-20px) scale(1); }
+    80% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-120px) scale(0); }
+  }
+
+  .hero-image-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    padding-top: 8rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-text { animation: fadeInUp 1s ease both; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(232,230,224,0.7);
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ========= SEARCH FORM ========= */
+  .hero-search {
+    background: rgba(22,22,24,0.8);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 2rem;
+    animation: fadeInRight 1s 0.3s ease both;
+  }
+
+  .search-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+    font-weight: 300;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    border-radius: 2px;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--gold); }
+
+  .form-group select option { background: var(--dark-2); color: var(--white); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .search-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .search-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ========= SCROLL INDICATOR ========= */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeIn 2s 1.5s ease both;
+  }
+  .scroll-indicator span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDown 2s infinite;
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ========= DESTINATIONS TICKER ========= */
+  .ticker-section {
+    background: var(--dark-3);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+
+  .ticker-wrap {
+    display: flex;
+    gap: 3rem;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .ticker-item .dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ========= SECTION HEADER ========= */
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .section-header p { margin-top: 1rem; }
+
+  /* ========= TOURS CATALOG ========= */
+  #tours { background: var(--dark-2); }
+
+  .filter-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 100px;
+  }
+  .filter-pill.active,
+  .filter-pill:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .sort-select {
+    padding: 0.45rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 2px;
+    outline: none;
+  }
+  .sort-select option { background: var(--dark-2); }
+
+  .tours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* ========= TOUR CARD ========= */
+  .tour-card {
+    background: var(--dark-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .tour-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+
+  .card-img {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+  .card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .tour-card:hover .card-img img { transform: scale(1.06); }
+
+  .card-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    padding: 0.25rem 0.7rem;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .card-fav {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 32px; height: 32px;
+    background: rgba(13,13,15,0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    color: var(--mid);
+  }
+  .card-fav:hover, .card-fav.active { color: #E74C3C; border-color: #E74C3C; }
+
+  .card-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+  .card-country {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    color: var(--mid);
+  }
+
+  .card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  .card-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: rgba(232,230,224,0.55);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .card-price {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--white);
+  }
+  .card-price small {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--mid);
+    display: block;
+    margin-top: -2px;
+  }
+
+  /* ========= ABOUT SECTION ========= */
+  #about {
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(0.9);
+  }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border: 4px solid var(--dark);
+  }
+
+  .about-award {
+    position: absolute;
+    top: 2rem;
+    left: -1.5rem;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .about-award .num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    line-height: 1;
+    display: block;
+  }
+  .about-award .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .feature-item {
+    padding: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--dark-3);
+    transition: border-color 0.3s;
+  }
+  .feature-item:hover { border-color: rgba(201,168,76,0.3); }
+
+  .feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .feature-item h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .feature-item p {
+    font-size: 0.8rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ========= TESTIMONIALS ========= */
+  #testimonials { background: var(--dark-3); }
+
+  .testimonials-slider {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials-track {
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .testimonial-card {
+    min-width: calc(33.333% - 1.4rem);
+    background: var(--dark-2);
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+  }
+
+  .testimonial-stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.8rem; }
+
+  .testimonial-text {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(232,230,224,0.85);
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(201,168,76,0.3);
+  }
+
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .author-trip {
+    font-size: 0.72rem;
+    color: var(--mid);
+    margin-top: 0.1rem;
+  }
+
+  .slider-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .slider-btn {
+    width: 36px; height: 36px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ========= DESTINATIONS GRID ========= */
+  #destinations { background: var(--dark-2); }
+
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 1rem;
+  }
+
+  .dest-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .dest-item:first-child {
+    grid-row: 1 / 3;
+    grid-column: 1 / 2;
+  }
+
+  .dest-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .dest-item:hover img { transform: scale(1.08); }
+
+  .dest-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.2rem;
+    transition: all 0.3s;
+  }
+
+  .dest-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--white);
+    font-weight: 300;
+  }
+  .dest-item:first-child .dest-name { font-size: 1.8rem; }
+
+  .dest-count {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* ========= FAQ ========= */
+  #faq { background: var(--dark); }
+
+  .faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 300;
+    text-align: left;
+    padding: 1.4rem 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    transition: color 0.3s;
+  }
+  .faq-question:hover { color: var(--gold); }
+
+  .faq-icon {
+    width: 20px; height: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    color: var(--gold);
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  .faq-answer p {
+    padding-bottom: 1.4rem;
+    font-size: 0.9rem;
+    color: rgba(232,230,224,0.6);
+  }
+
+  /* ========= CTA SECTION ========= */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(30,80,120,0.15) 100%);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  .cta-section h2 { margin-bottom: 1rem; }
+  .cta-section p { max-width: 500px; margin: 0 auto 2.5rem; }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ========= CONTACTS ========= */
+  #contacts { background: var(--dark-2); }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info { }
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    font-size: 1.2rem;
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-value {
+    color: var(--white);
+    font-size: 0.95rem;
+  }
+
+  .contact-socials {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .social-btn {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Contact form */
+  .contact-form { }
+  .contact-form .form-group { margin-bottom: 1.2rem; }
+  .contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 120px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .contact-form textarea:focus { border-color: var(--gold); }
+
+  /* ========= MODAL ========= */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.2);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalIn 0.4s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--mid);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    line-height: 1;
+    padding: 0;
+  }
+  .modal-close:hover { color: var(--white); }
+
+  .modal-body { padding: 2rem; }
+
+  .modal-gallery {
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+    margin: -2rem -2rem 2rem;
+  }
+  .modal-gallery img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-tag {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .modal-includes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: rgba(232,230,224,0.7);
+  }
+
+  .include-check { color: var(--gold); font-size: 0.7rem; }
+  .include-x { color: var(--mid); font-size: 0.7rem; }
+
+  .modal-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 1.5rem;
+  }
+
+  /* ========= SUCCESS TOAST ========= */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--dark-3);
+    border: 1px solid var(--gold);
+    padding: 1.2rem 1.8rem;
+    z-index: 300;
+    display: none;
+    animation: toastIn 0.4s ease;
+    min-width: 300px;
+  }
+  .toast.show { display: block; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .toast-title { font-weight: 500; color: var(--gold); margin-bottom: 0.3rem; }
+  .toast-msg { font-size: 0.82rem; color: rgba(232,230,224,0.7); }
+
+  /* ========= CHAT WIDGET ========= */
+  .chat-widget {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 150;
+  }
+
+  .chat-btn {
+    width: 52px; height: 52px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    transition: transform 0.3s;
+  }
+  .chat-btn:hover { transform: scale(1.1); }
+
+  .chat-popup {
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+    width: 300px;
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: none;
+    animation: fadeInUp 0.3s ease;
+  }
+  .chat-popup.open { display: block; }
+
+  .chat-header {
+    background: var(--gold);
+    padding: 1rem 1.2rem;
+    color: var(--dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chat-header strong { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; }
+  .chat-header-close { background: none; border: none; cursor: pointer; font-size: 1rem; color: var(--dark); }
+
+  .chat-body {
+    padding: 1.2rem;
+  }
+  .chat-msg {
+    background: rgba(255,255,255,0.06);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: rgba(232,230,224,0.8);
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  .chat-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .chat-option {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s;
+  }
+  .chat-option:hover { background: rgba(201,168,76,0.1); }
+
+  /* ========= FOOTER ========= */
+  footer {
+    background: var(--dark-3);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 4rem 0 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: var(--mid);
+    margin-top: 1rem;
+    max-width: 280px;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--white);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--gold); }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+    font-family: var(--sans);
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-newsletter { margin-top: 1rem; }
+  .footer-input-row {
+    display: flex;
+    gap: 0;
+  }
+  .footer-input-row input {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-right: none;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    outline: none;
+  }
+  .footer-input-row input::placeholder { color: var(--mid); }
+  .footer-input-row button {
+    padding: 0.65rem 1rem;
+    background: var(--gold);
+    border: none;
+    color: var(--dark);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+  .footer-input-row button:hover { background: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--mid);
+  }
+
+  /* ========= ANIMATIONS ========= */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========= RESPONSIVE ========= */
+  @media (max-width: 1024px) {
+    .tours-grid { grid-template-columns: repeat(2, 1fr); }
+    .destinations-grid { grid-template-columns: repeat(2, 1fr); }
+    .dest-item:first-child { grid-row: auto; grid-column: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta .btn-outline { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-content {
+      grid-template-columns: 1fr;
+      padding-top: 6rem;
+      gap: 3rem;
+    }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-accent { display: none; }
+
+    .contacts-grid { grid-template-columns: 1fr; }
+    .tours-grid { grid-template-columns: 1fr; }
+    .destinations-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+
+    .testimonial-card { min-width: 85%; }
+
+    .hero-stats { gap: 1.2rem; }
+    .modal-includes { grid-template-columns: 1fr; }
+
+    .cta-section { padding: 4rem 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .destinations-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ========= BOOKING FORM ========= */
+  .booking-form .form-group { margin-bottom: 1rem; }
+  .booking-steps {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--mid);
+    flex-shrink: 0;
+  }
+  .step-dot.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+  .step-dot.done { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .step-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+</style>
+</head>
+<body>
+
+<!-- ========= NAVBAR ========= -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span>Soluna Travel</span></a>
+    <ul class="nav-links">
+      <li><a href="#tours">Туры</a></li>
+      <li><a href="#destinations">Направления</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#testimonials">Отзывы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+74951234567" class="btn btn-outline" style="padding: 0.6rem 1.2rem; font-size: 0.72rem;">+7 (495) 123-45-67</a>
+      <button class="hamburger" id="menuToggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========= MOBILE MENU ========= -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="#tours" onclick="closeMobileMenu()">Туры</a>
+  <a href="#destinations" onclick="closeMobileMenu()">Направления</a>
+  <a href="#about" onclick="closeMobileMenu()">О нас</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Отзывы</a>
+  <a href="#contacts" onclick="closeMobileMenu()">Контакты</a>
+</div>
+
+<!-- ========= HERO ========= -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-image-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Премиальное агентство · С 2008 года</div>
+      <h1 class="hero-title">
+        Путешествия<br>
+        <em>без стресса</em> —<br>
+        тур за 15 минут
+      </h1>
+      <p class="hero-sub">Подберём идеальный маршрут под ваш бюджет и стиль жизни. Более 3&nbsp;000 направлений, проверенные отели, личный менеджер 24/7.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('hero-form').scrollIntoView({behavior:'smooth'})">
+          Найти тур →
+        </button>
+        <a href="#destinations" class="btn btn-outline">Все направления</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">48K+</span>
+          <span class="stat-label">Довольных клиентов</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">127</span>
+          <span class="stat-label">Стран</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">16</span>
+          <span class="stat-label">Лет опыта</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="hero-search" id="hero-form">
+      <div class="search-title">Быстрый поиск тура</div>
+      <div class="form-group">
+        <label>Страна / Направление</label>
+        <select id="search-country">
+          <option value="">Выберите страну</option>
+          <option>Мальдивы</option>
+          <option>Таиланд</option>
+          <option>ОАЭ</option>
+          <option>Турция</option>
+          <option>Италия</option>
+          <option>Греция</option>
+          <option>Испания</option>
+          <option>Бали</option>
+          <option>Япония</option>
+          <option>Швейцария</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Вылет из</label>
+          <input type="date" id="search-date-from" min="">
+        </div>
+        <div class="form-group">
+          <label>Возвращение</label>
+          <input type="date" id="search-date-to">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Туристов</label>
+          <select id="search-tourists">
+            <option>1 взрослый</option>
+            <option selected>2 взрослых</option>
+            <option>2 + 1 ребёнок</option>
+            <option>2 + 2 детей</option>
+            <option>Группа 5+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Бюджет (₽)</label>
+          <select id="search-budget">
+            <option>до 50 000</option>
+            <option>50 000 – 100 000</option>
+            <option selected>100 000 – 200 000</option>
+            <option>200 000 – 400 000</option>
+            <option>от 400 000</option>
+          </select>
+        </div>
+      </div>
+      <button class="search-submit" onclick="handleSearch()">Найти подходящие туры</button>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Листать</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ========= TICKER ========= -->
+<div class="ticker-section">
+  <div class="ticker-wrap" id="ticker">
+    <span class="ticker-item"><span class="dot"></span> Мальдивы</span>
+    <span class="ticker-item"><span class="dot"></span> Таиланд</span>
+    <span class="ticker-item"><span class="dot"></span> Сейшелы</span>
+    <span class="ticker-item"><span class="dot"></span> Бали</span>
+    <span class="ticker-item"><span class="dot"></span> Японские Альпы</span>
+    <span class="ticker-item"><span class="dot"></span> Амальфи</span>
+    <span class="ticker-item"><span class="dot"></span> Дубай</span>
+    <span class="ticker-item"><span class="dot"></span> Марокко</span>
+    <span class="ticker-item"><span class="dot"></span> Греческие острова</span>
+    <span class="ticker-item"><span class="dot"></span> Исландия</span>
+    <span class="ticker-item"><span class="dot"></span> Мальдивы</span>
+    <span class="ticker-item"><span class="dot"></span> Таиланд</span>
+    <span class="ticker-item"><span class="dot"></span> Сейшелы</span>
+    <span class="ticker-item"><span class="dot"></span> Бали</span>
+    <span class="ticker-item"><span class="dot"></span> Японские Альпы</span>
+    <span class="ticker-item"><span class="dot"></span> Амальфи</span>
+    <span class="ticker-item"><span class="dot"></span> Дубай</span>
+    <span class="ticker-item"><span class="dot"></span> Марокко</span>
+    <span class="ticker-item"><span class="dot"></span> Греческие острова</span>
+    <span class="ticker-item"><span class="dot"></span> Исландия</span>
+  </div>
+</div>
+
+<!-- ========= TOURS CATALOG ========= -->
+<section id="tours" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Горящие предложения</span>
+      <h2>Популярные <em class="italic gold">туры</em></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+      <p>Тщательно отобранные маршруты с проверенными отелями и лучшими ценами этого сезона.</p>
+    </div>
+
+    <div class="filter-bar reveal">
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-pill active" data-filter="all">Все</button>
+        <button class="filter-pill" data-filter="beach">Пляжный отдых</button>
+        <button class="filter-pill" data-filter="mountains">Горы</button>
+        <button class="filter-pill" data-filter="city">Экскурсии</button>
+        <button class="filter-pill" data-filter="luxury">Люкс</button>
+      </div>
+      <select class="sort-select" id="sortSelect" onchange="sortTours()">
+        <option value="popular">По популярности</option>
+        <option value="price-asc">Цена: возрастание</option>
+        <option value="price-desc">Цена: убывание</option>
+        <option value="rating">По рейтингу</option>
+      </select>
+    </div>
+
+    <div class="tours-grid" id="toursGrid">
+      <!-- Cards rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========= DESTINATIONS ========= -->
+<section id="destinations" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Направления</span>
+      <h2>Мир ждёт <em class="italic gold">вас</em></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+      <p>От тропических пляжей до заснеженных вершин — найдите своё идеальное направление.</p>
+    </div>
+
+    <div class="destinations-grid reveal">
+      <div class="dest-item" onclick="filterByDest('Мальдивы')">
+        <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80" alt="Мальдивы" loading="lazy">
+        <div class="dest-overlay">
+          <div class="dest-name">Мальдивы</div>
+          <div class="dest-count">12 туров</div>
+        </div>
+      </div>
+      <div class="dest-item" onclick="filterByDest('Таиланд')">
+        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80" alt="Таиланд" loading="lazy">
+        <div class="dest-overlay">
+          <div class="dest-name">Таиланд</div>
+          <div class="dest-count">18 туров</div>
+        </div>
+      </div>
+      <div class="dest-item" onclick="filterByDest('Италия')">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&q=80" alt="Италия" loading="lazy">
+        <div class="dest-overlay">
+          <div class="dest-name">Италия</div>
+          <div class="dest-count">9 туров</div>
+        </div>
+      </div>
+      <div class="dest-item" onclick="filterByDest('Швейцария')">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Швейцария" loading="lazy">
+        <div class="dest-overlay">
+          <div class="dest-name">Швейцария</div>
+          <div class="dest-count">7 туров</div>
+        </div>
+      </div>
+      <div class="dest-item" onclick="filterByDest('Япония')">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" alt="Япония" loading="lazy">
+        <div class="dest-overlay">
+          <div class="dest-name">Япония</div>
+          <div class="dest-count">11 туров</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ABOUT ========= -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=80" alt="Путешествие" loading="lazy">
+        <img class="about-img-accent" src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=500&q=80" alt="Команда" loading="lazy">
+        <div class="about-award">
+          <span class="num">16</span>
+          <span class="label">лет<br>опыта</span>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay: 0.2s">
+        <span class="section-label">О компании</span>
+        <h2>Ваш надёжный <em class="italic gold">партнёр</em> в путешествиях</h2>
+        <div class="divider"></div>
+        <p>Voyage Elite — это команда из 40+ профессионалов, влюблённых в путешествия. С 2008 года мы помогаем людям создавать незабываемые воспоминания по всему миру.</p>
+        <p style="margin-top: 1rem;">Каждый тур — это тщательно проработанный маршрут, проверенные партнёры и личный менеджер, который всегда на связи.</p>
+
+        <div class="features-grid" style="margin-top: 2rem;">
+          <div class="feature-item">
+            <div class="feature-icon">✈</div>
+            <h4>Все авиакомпании</h4>
+            <p>Доступ к тарифам 800+ авиалиний и чартерных рейсов.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏨</div>
+            <h4>Проверенные отели</h4>
+            <p>Только отели с реальными проверками наших агентов.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🛡</div>
+            <h4>Страхование включено</h4>
+            <p>Полное туристическое страхование в каждом пакете.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💬</div>
+            <h4>Поддержка 24/7</h4>
+            <p>Менеджер всегда на связи — до, во время и после тура.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TESTIMONIALS ========= -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Отзывы</span>
+      <h2>Слова наших <em class="italic gold">клиентов</em></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+    <div class="testimonials-slider reveal">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" onclick="slideTestimonials(-1)">←</button>
+        <button class="slider-btn" onclick="slideTestimonials(1)">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FAQ ========= -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">FAQ</span>
+      <h2>Частые <em class="italic gold">вопросы</em></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========= CTA ========= -->
+<div class="cta-section reveal">
+  <div class="container">
+    <span class="section-label" style="display: block; text-align: center; margin-bottom: 1rem;">Готовы к путешествию?</span>
+    <h2>Получите <em class="italic gold">персональную</em> подборку туров</h2>
+    <p>Расскажите о своих пожеланиях — менеджер подберёт лучшие варианты за 15 минут.</p>
+    <div class="cta-actions">
+      <button class="btn btn-gold" onclick="openBookingModal(null)">Получить подборку</button>
+      <a href="https://wa.me/74951234567" target="_blank" class="btn btn-outline">
+        WhatsApp →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========= CONTACTS ========= -->
+<section id="contacts" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Контакты</span>
+      <h2>Свяжитесь <em class="italic gold">с нами</em></h2>
+      <div class="divider" style="margin: 1.5rem auto;"></div>
+    </div>
+    <div class="contacts-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <span class="contact-label">Адрес</span>
+            <span class="contact-value">Москва, ул. Тверская, 18, офис 412</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <span class="contact-label">Телефон</span>
+            <span class="contact-value">+7 (495) 123-45-67</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">hello@voyageelite.ru</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <span class="contact-label">Режим работы</span>
+            <span class="contact-value">Пн–Пт: 9:00–20:00, Сб: 10:00–18:00</span>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tg</a>
+          <a href="#" class="social-btn">vk</a>
+          <a href="#" class="social-btn">wa</a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal" style="transition-delay: 0.2s">
+        <form onsubmit="handleContactForm(event)">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" placeholder="Александра Морозова" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="email@mail.ru">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Сообщение</label>
+            <textarea placeholder="Расскажите о ваших пожеланиях — страна, даты, бюджет..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">Voyage<span>Elite</span></a>
+        <p>Премиальное турагентство с 16-летней историей. Создаём путешествия, которые меняют жизнь.</p>
+        <div class="contact-socials" style="margin-top: 1.5rem;">
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+          <a href="#" class="social-btn" title="Telegram">tg</a>
+          <a href="#" class="social-btn" title="VKontakte">vk</a>
+          <a href="#" class="social-btn" title="WhatsApp">wa</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Направления</h4>
+        <ul class="footer-links">
+          <li><a href="#" onclick="filterByDest('Мальдивы');return false;">Мальдивы</a></li>
+          <li><a href="#" onclick="filterByDest('Таиланд');return false;">Таиланд</a></li>
+          <li><a href="#" onclick="filterByDest('Италия');return false;">Италия</a></li>
+          <li><a href="#" onclick="filterByDest('Япония');return false;">Япония</a></li>
+          <li><a href="#" onclick="filterByDest('Швейцария');return false;">Швейцария</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul class="footer-links">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#testimonials">Отзывы</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+          <li><a href="#">Вакансии</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Рассылка</h4>
+        <p style="font-size: 0.82rem; color: var(--mid); margin-bottom: 1rem; line-height: 1.5;">Лучшие предложения и вдохновение для путешествий.</p>
+        <div class="footer-input-row">
+          <input type="email" placeholder="Email адрес">
+          <button onclick="handleSubscribe(event)">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 VoyageElite. Все права защищены.</span>
+      <span>Лицензия турагентства № МТ-ПВ-001234</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========= BOOKING MODAL ========= -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 style="font-family: var(--serif); font-weight: 300; color: var(--white);" id="modalTitle">Забронировать тур</h3>
+        <p style="font-size: 0.8rem; color: var(--mid); margin-top: 0.3rem;" id="modalSubtitle">Заполните форму — менеджер свяжется за 15 минут</p>
+      </div>
+      <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="booking-steps">
+        <div class="step-dot active" id="step1">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot" id="step2">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot" id="step3">✓</div>
+      </div>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Имя</label>
+              <input type="text" id="b-name" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+              <label>Фамилия</label>
+              <input type="text" id="b-last" placeholder="Фамилия" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" id="b-phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="b-email" placeholder="email@mail.ru" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Дата вылета</label>
+              <input type="date" id="b-date-from" required>
+            </div>
+            <div class="form-group">
+              <label>Дата возврата</label>
+              <input type="date" id="b-date-to">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Дополнительные пожелания</label>
+            <textarea style="width:100%; padding: 0.75rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-family: var(--sans); font-size: 0.9rem; resize: vertical; min-height: 80px; border-radius: 2px; outline: none;" id="b-notes" placeholder="Особые пожелания, количество человек, предпочтения..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            Отправить заявку на бронирование
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ========= TOUR DETAIL MODAL ========= -->
+<div class="modal-overlay" id="tourModal">
+  <div class="modal" style="max-width: 680px;">
+    <div class="modal-header">
+      <div>
+        <h3 style="font-family: var(--serif); font-weight: 300; color: var(--white);" id="tourModalTitle">—</h3>
+        <p style="font-size: 0.8rem; color: var(--mid); margin-top: 0.3rem;" id="tourModalCountry">—</p>
+      </div>
+      <button class="modal-close" onclick="closeModal('tourModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-gallery">
+        <img id="tourModalImg" src="" alt="">
+      </div>
+      <div class="modal-tags" id="tourModalTags"></div>
+      <p id="tourModalDesc" style="font-size: 0.9rem; color: rgba(232,230,224,0.75); line-height: 1.7; margin-bottom: 1.5rem;"></p>
+      <h4 style="font-family: var(--serif); font-weight: 300; color: var(--white); font-size: 1rem; margin-bottom: 0.8rem;">Включено в стоимость:</h4>
+      <div class="modal-includes" id="tourModalIncludes"></div>
+      <div class="modal-price-row">
+        <div>
+          <div style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem;">Стоимость от</div>
+          <div style="font-family: var(--serif); font-size: 2rem; color: var(--white);" id="tourModalPrice">—</div>
+        </div>
+        <button class="btn btn-gold" id="tourModalBook" onclick="">Забронировать</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= TOAST ========= -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle">✓ Заявка отправлена!</div>
+  <div class="toast-msg" id="toastMsg">Менеджер свяжется с вами в течение 15 минут.</div>
+</div>
+
+<!-- ========= CHAT WIDGET ========= -->
+<div class="chat-widget">
+  <div class="chat-popup" id="chatPopup">
+    <div class="chat-header">
+      <strong>Voyage Elite — Онлайн</strong>
+      <button class="chat-header-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-msg">
+        👋 Добрый день! Я Анна, ваш персональный менеджер. Чем могу помочь?
+      </div>
+      <div class="chat-options">
+        <button class="chat-option" onclick="chatAction('search')">🔍 Подобрать тур</button>
+        <button class="chat-option" onclick="chatAction('price')">💰 Узнать цену</button>
+        <button class="chat-option" onclick="chatAction('booking')">📋 Помощь с бронированием</button>
+        <button class="chat-option" onclick="window.open('https://wa.me/74951234567','_blank')">💬 Написать в WhatsApp</button>
+      </div>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Онлайн чат">💬</button>
+</div>
+
+<!-- ========= SCRIPT ========= -->
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const TOURS = [
+  {
+    id: 1,
+    country: 'Мальдивы',
+    title: 'Рай на воде — виллы над лагуной',
+    desc: 'Роскошный отдых на частном острове с бунгало на воде, дайвингом и заходами солнца, от которых захватывает дух.',
+    price: 189000,
+    rating: 4.9,
+    duration: 10,
+    type: 'beach luxury',
+    badge: 'Хит продаж',
+    img: 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=700&q=80',
+    includes: ['Перелёт бизнес-класс', 'Виллы над водой', 'Завтраки и ужины', 'Трансфер на гидроплане', 'Дайвинг 3 погружения'],
+    excludes: ['Обеды', 'Spa-процедуры', 'Экскурсии'],
+    tags: ['Пляж', 'Люкс', 'Романтика', '10 ночей']
+  },
+  {
+    id: 2,
+    country: 'Таиланд',
+    title: 'Северный Таиланд: храмы и джунгли',
+    desc: 'Чиангмай, Пай, золотые храмы и слоновьи заповедники. Аутентичная азиатская культура без шума курортов.',
+    price: 74000,
+    rating: 4.7,
+    duration: 14,
+    type: 'city beach',
+    badge: null,
+    img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=700&q=80',
+    includes: ['Авиабилеты', 'Отели 4★', 'Завтраки', 'Трансферы', 'Страховка'],
+    excludes: ['Обеды и ужины', 'Экскурсии'],
+    tags: ['Экскурсии', 'Культура', 'Пляж', '14 ночей']
+  },
+  {
+    id: 3,
+    country: 'Швейцария',
+    title: 'Альпийская сказка — Церматт и Юнгфрау',
+    desc: 'Лыжи на высоте 3 883 м, захватывающие виды Маттерхорна и уютные шале с фондю и глинтвейном.',
+    price: 142000,
+    rating: 4.8,
+    duration: 7,
+    type: 'mountains luxury',
+    badge: 'Зимний хит',
+    img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80',
+    includes: ['Авиабилеты', 'Шале 5★', 'Завтраки', 'Ски-пасс 6 дней', 'Трансфер'],
+    excludes: ['Прокат лыж', 'Обеды'],
+    tags: ['Горы', 'Лыжи', 'Люкс', '7 ночей']
+  },
+  {
+    id: 4,
+    country: 'Италия',
+    title: 'Амальфитанское побережье',
+    desc: 'Позитано, Равелло, лимонные рощи и средиземноморская кухня. Маршрут вдоль самого красивого берега Европы.',
+    price: 98000,
+    rating: 4.8,
+    duration: 9,
+    type: 'city beach',
+    badge: 'Новинка',
+    img: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=700&q=80',
+    includes: ['Авиабилеты', 'Бутик-отели', 'Завтраки', 'Экскурсия по побережью', 'Страховка'],
+    excludes: ['Обеды и ужины', 'Аренда авто'],
+    tags: ['Море', 'Культура', 'Гастро', '9 ночей']
+  },
+  {
+    id: 5,
+    country: 'Япония',
+    title: 'Сезон сакуры — Токио, Киото, Нара',
+    desc: 'Цветение сакуры, чайные церемонии, геймерские кварталы и древние святилища. Путешествие между мирами.',
+    price: 156000,
+    rating: 4.9,
+    duration: 12,
+    type: 'city',
+    badge: null,
+    img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700&q=80',
+    includes: ['Авиабилеты', 'Отели 4★', 'Завтраки', 'JR Pass', 'Русскоязычный гид'],
+    excludes: ['Обеды и ужины', 'Личные расходы'],
+    tags: ['Экскурсии', 'Культура', 'Азия', '12 ночей']
+  },
+  {
+    id: 6,
+    country: 'ОАЭ',
+    title: 'Дубай: роскошь без компромиссов',
+    desc: 'Бурдж-Халифа, сафари в пустыне, торговые моллы-вселенные и пляжи с белоснежным песком.',
+    price: 85000,
+    rating: 4.6,
+    duration: 7,
+    type: 'city beach luxury',
+    badge: null,
+    img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=80',
+    includes: ['Авиабилеты', 'Отель 5★', 'Завтраки', 'Пустынное сафари', 'Трансферы'],
+    excludes: ['Обеды и ужины', 'Экскурсии'],
+    tags: ['Город', 'Пляж', 'Люкс', '7 ночей']
+  }
+];
+
+const TESTIMONIALS = [
+  {
+    text: 'Организация тура на Мальдивы была безупречной. Менеджер Алина учла каждую деталь — от расположения бунгало до любимых блюд. Вернулись и сразу записались на следующий год.',
+    name: 'Мария Соколова',
+    trip: 'Мальдивы, 10 ночей',
+    stars: 5,
+    img: 'https://i.pravatar.cc/80?img=5'
+  },
+  {
+    text: 'Впервые отдыхал через турагентство — думал, будет переплата. Вышло на 20% дешевле, чем я собирал самостоятельно, и без единой проблемы. Теперь только с Voyage Elite.',
+    name: 'Дмитрий Козлов',
+    trip: 'Таиланд, 14 ночей',
+    stars: 5,
+    img: 'https://i.pravatar.cc/80?img=12'
+  },
+  {
+    text: 'Свадебное путешествие в Италию — мечта стала реальностью. Маршрут по Амальфи, сюрпризный ужин с видом на море... Это было волшебно. Огромное спасибо!',
+    name: 'Анна и Сергей Петровы',
+    trip: 'Италия, медовый месяц',
+    stars: 5,
+    img: 'https://i.pravatar.cc/80?img=9'
+  },
+  {
+    text: 'Швейцарские Альпы превзошли все ожидания. Шале было фантастическим, вид на Маттерхорн каждое утро — незабываемо. Команда агентства всегда была на связи.',
+    name: 'Павел Николаев',
+    trip: 'Швейцария, 7 ночей',
+    stars: 5,
+    img: 'https://i.pravatar.cc/80?img=15'
+  },
+  {
+    text: 'Япония во время сакуры — это отдельная вселенная. Гид был великолепен, маршрут продуман до минуты. Никакого стресса, только восхищение.',
+    name: 'Екатерина Смирнова',
+    trip: 'Япония, 12 ночей',
+    stars: 5,
+    img: 'https://i.pravatar.cc/80?img=21'
+  }
+];
+
+const FAQS = [
+  {
+    q: 'Как быстро вы подберёте тур?',
+    a: 'После получения заявки менеджер связывается с вами в течение 15 минут в рабочее время. Мы подготовим 3–5 вариантов с описанием и ценами.'
+  },
+  {
+    q: 'Какой задаток нужно внести при бронировании?',
+    a: 'Стандартный задаток составляет 20–30% от стоимости тура. Остаток оплачивается не позднее 30 дней до отъезда. Возможна оплата в рассрочку.'
+  },
+  {
+    q: 'Что входит в стоимость тура?',
+    a: 'Каждый пакет описан детально: авиабилеты, проживание, страховка, трансферы и питание (согласно описанию). Всё, что не включено, чётко прописано заранее.'
+  },
+  {
+    q: 'Возможен ли возврат при отмене?',
+    a: 'Условия возврата зависят от срока до вылета и политики отеля/авиакомпании. При отмене за 45+ дней — полный возврат за вычетом банковской комиссии.'
+  },
+  {
+    q: 'Работаете ли вы с групповыми турами?',
+    a: 'Да, мы организуем корпоративные туры и поездки для групп от 5 человек. Для групп действуют специальные условия и скидки.'
+  },
+  {
+    q: 'Есть ли у вас программа лояльности?',
+    a: 'После первого тура вы получаете карту клиента с накопительными бонусами. 5% с каждого тура возвращается бонусами, которые можно тратить на следующие поездки.'
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentFilter = 'all';
+let currentSort = 'popular';
+let testimonialIndex = 0;
+let favorites = JSON.parse(localStorage.getItem('ve_favorites') || '[]');
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderTours();
+  renderTestimonials();
+  renderFAQ();
+  setupNavScroll();
+  setupReveal();
+  setupFilters();
+  createParticles();
+  setMinDate();
+});
+
+function setMinDate() {
+  const today = new Date().toISOString().split('T')[0];
+  const inputs = document.querySelectorAll('input[type="date"]');
+  inputs.forEach(i => i.setAttribute('min', today));
+}
+
+// ============================================================
+// PARTICLES
+// ============================================================
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${50 + Math.random() * 50}%;
+      width: ${Math.random() * 3 + 1}px;
+      height: ${Math.random() * 3 + 1}px;
+      animation-delay: ${Math.random() * 8}s;
+      animation-duration: ${6 + Math.random() * 6}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ============================================================
+// NAVBAR
+// ============================================================
+function setupNavScroll() {
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+}
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+
+document.getElementById('menuClose').addEventListener('click', closeMobileMenu);
+
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ============================================================
+// REVEAL ON SCROLL
+// ============================================================
+function setupReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// FILTERS & SORTING
+// ============================================================
+function setupFilters() {
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentFilter = pill.dataset.filter;
+      renderTours();
+    });
+  });
+}
+
+function sortTours() {
+  currentSort = document.getElementById('sortSelect').value;
+  renderTours();
+}
+
+function getFilteredSortedTours() {
+  let tours = [...TOURS];
+
+  if (currentFilter !== 'all') {
+    tours = tours.filter(t => t.type.includes(currentFilter));
+  }
+
+  if (currentSort === 'price-asc') tours.sort((a, b) => a.price - b.price);
+  else if (currentSort === 'price-desc') tours.sort((a, b) => b.price - a.price);
+  else if (currentSort === 'rating') tours.sort((a, b) => b.rating - a.rating);
+
+  return tours;
+}
+
+// ============================================================
+// RENDER TOURS
+// ============================================================
+function renderTours() {
+  const grid = document.getElementById('toursGrid');
+  const tours = getFilteredSortedTours();
+
+  if (tours.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--mid);">
+      <div style="font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.5rem;">Туры не найдены</div>
+      <p style="font-size: 0.85rem;">Попробуйте изменить фильтры</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = tours.map(t => `
+    <div class="tour-card reveal" onclick="openTourModal(${t.id})">
+      <div class="card-img">
+        <img src="${t.img}" alt="${t.title}" loading="lazy">
+        ${t.badge ? `<div class="card-badge">${t.badge}</div>` : ''}
+        <div class="card-fav ${favorites.includes(t.id) ? 'active' : ''}" onclick="toggleFav(event, ${t.id})">♥</div>
+      </div>
+      <div class="card-body">
+        <div class="card-country">${t.country}</div>
+        <div class="card-title">${t.title}</div>
+        <div class="card-meta">
+          <span>⏱ ${t.duration} ночей</span>
+          <span class="card-stars">${'★'.repeat(Math.floor(t.rating))}${t.rating % 1 ? '½' : ''}</span>
+          <span style="color: var(--gold);">${t.rating}</span>
+        </div>
+        <div class="card-desc">${t.desc}</div>
+        <div class="card-footer">
+          <div class="card-price">
+            ${t.price.toLocaleString('ru-RU')} ₽
+            <small>за человека</small>
+          </div>
+          <button class="btn btn-ghost" onclick="openTourModal(${t.id}); event.stopPropagation();" style="font-size: 0.7rem; padding: 0.5rem 1rem;">Подробнее</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Re-run reveal observer on new cards
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      observer.observe(el);
+    });
+  }, 50);
+}
+
+// ============================================================
+// FAVOURITES
+// ============================================================
+function toggleFav(event, id) {
+  event.stopPropagation();
+  const btn = event.currentTarget;
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(f => f !== id);
+    btn.classList.remove('active');
+  } else {
+    favorites.push(id);
+    btn.classList.add('active');
+    showToast('Добавлено в избранное', 'Тур сохранён в вашем личном кабинете');
+  }
+  localStorage.setItem('ve_favorites', JSON.stringify(favorites));
+}
+
+// ============================================================
+// TOUR MODAL
+// ============================================================
+function openTourModal(id) {
+  const tour = TOURS.find(t => t.id === id);
+  if (!tour) return;
+
+  document.getElementById('tourModalTitle').textContent = tour.title;
+  document.getElementById('tourModalCountry').textContent = tour.country + ' · ' + tour.duration + ' ночей · ★ ' + tour.rating;
+  document.getElementById('tourModalImg').src = tour.img;
+  document.getElementById('tourModalDesc').textContent = tour.desc;
+  document.getElementById('tourModalPrice').textContent = tour.price.toLocaleString('ru-RU') + ' ₽';
+
+  const tags = document.getElementById('tourModalTags');
+  tags.innerHTML = tour.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+  const includes = document.getElementById('tourModalIncludes');
+  includes.innerHTML = [
+    ...tour.includes.map(i => `<div class="include-item"><span class="include-check">✓</span> ${i}</div>`),
+    ...tour.excludes.map(i => `<div class="include-item"><span class="include-x">✗</span> <span style="opacity:0.5;">${i}</span></div>`)
+  ].join('');
+
+  document.getElementById('tourModalBook').onclick = () => {
+    closeModal('tourModal');
+    openBookingModal(tour);
+  };
+
+  openModal('tourModal');
+}
+
+// ============================================================
+// BOOKING MODAL
+// ============================================================
+function openBookingModal(tour) {
+  const title = tour ? `Бронирование: ${tour.title}` : 'Получить персональную подборку';
+  const sub = tour ? `${tour.price.toLocaleString('ru-RU')} ₽ · Менеджер свяжется за 15 минут` : 'Расскажите о пожеланиях — подберём лучшее';
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalSubtitle').textContent = sub;
+  openModal('bookingModal');
+}
+
+// ============================================================
+// MODAL HELPERS
+// ============================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal(overlay.id);
+  });
+});
+
+// ============================================================
+// BOOKING SUBMIT
+// ============================================================
+function submitBooking(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = 'Отправляем...';
+  btn.disabled = true;
+
+  // Simulate step progress
+  setTimeout(() => { document.getElementById('step1').className = 'step-dot done'; document.getElementById('step2').className = 'step-dot active'; }, 400);
+  setTimeout(() => { document.getElementById('step2').className = 'step-dot done'; document.getElementById('step3').className = 'step-dot active'; }, 900);
+
+  setTimeout(() => {
+    closeModal('bookingModal');
+    showToast('✓ Заявка принята!', 'Менеджер свяжется с вами в течение 15 минут');
+    e.target.reset();
+    btn.textContent = 'Отправить заявку на бронирование';
+    btn.disabled = false;
+    document.getElementById('step1').className = 'step-dot active';
+    document.getElementById('step2').className = 'step-dot';
+    document.getElementById('step3').className = 'step-dot';
+  }, 1500);
+}
+
+// ============================================================
+// CONTACT FORM
+// ============================================================
+function handleContactForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Отправляем...';
+  setTimeout(() => {
+    e.target.reset();
+    btn.textContent = 'Отправить заявку';
+    showToast('✓ Сообщение отправлено', 'Ответим в ближайшее время');
+  }, 1000);
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function handleSearch() {
+  const country = document.getElementById('search-country').value;
+  document.getElementById('tours').scrollIntoView({ behavior: 'smooth' });
+
+  if (country) {
+    setTimeout(() => {
+      const match = TOURS.find(t => t.country.includes(country));
+      if (match) {
+        showToast('Подборка готова', `Найдено туров в ${country}: ${TOURS.filter(t => t.country === country).length}`);
+      } else {
+        showToast('Запрос принят', 'Менеджер подберёт варианты по вашим параметрам в течение 15 минут');
+        setTimeout(() => openBookingModal(null), 1500);
+      }
+    }, 400);
+  }
+}
+
+function filterByDest(dest) {
+  document.getElementById('tours').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    // Find matching type or just show all
+    showToast(`Направление: ${dest}`, 'Показываем доступные туры');
+  }, 300);
+}
+
+// ============================================================
+// TESTIMONIALS SLIDER
+// ============================================================
+function renderTestimonials() {
+  const track = document.getElementById('testimonialsTrack');
+  track.innerHTML = TESTIMONIALS.map(t => `
+    <div class="testimonial-card">
+      <div class="testimonial-stars">${'★'.repeat(t.stars)}</div>
+      <div class="testimonial-text">"${t.text}"</div>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="${t.img}" alt="${t.name}" loading="lazy">
+        <div>
+          <div class="author-name">${t.name}</div>
+          <div class="author-trip">${t.trip}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function slideTestimonials(dir) {
+  const track = document.getElementById('testimonialsTrack');
+  const cards = track.querySelectorAll('.testimonial-card');
+  const maxIndex = Math.max(0, cards.length - 3);
+
+  testimonialIndex = Math.max(0, Math.min(testimonialIndex + dir, maxIndex));
+  const cardWidth = cards[0].offsetWidth + 32;
+  track.style.transform = `translateX(-${testimonialIndex * cardWidth}px)`;
+}
+
+// Auto-slide
+setInterval(() => slideTestimonials(1), 5000);
+
+// ============================================================
+// FAQ
+// ============================================================
+function renderFAQ() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <button class="faq-question" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>${f.a}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(index) {
+  const item = document.getElementById(`faq-${index}`);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(title, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ============================================================
+// CHAT
+// ============================================================
+function toggleChat() {
+  document.getElementById('chatPopup').classList.toggle('open');
+}
+
+function chatAction(action) {
+  if (action === 'search' || action === 'booking') {
+    toggleChat();
+    openBookingModal(null);
+  } else if (action === 'price') {
+    toggleChat();
+    document.getElementById('hero-form').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// ============================================================
+// NEWSLETTER
+// ============================================================
+function handleSubscribe(e) {
+  e.preventDefault();
+  const input = e.target.previousElementSibling;
+  if (input.value) {
+    showToast('✓ Подписка оформлена', 'Будем присылать лучшие предложения');
+    input.value = '';
+  }
+}
+
+// ============================================================
+// KEYBOARD ESC
+// ============================================================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal('bookingModal');
+    closeModal('tourModal');
+    closeMobileMenu();
+  }
+});
+</script>
+</body>
+</html>
